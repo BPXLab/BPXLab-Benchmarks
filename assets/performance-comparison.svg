@@ -76,10 +76,10 @@
 <text x="28" y="689" font-size="17" font-weight="650">Initialization-inclusive</text>
 <text x="770" y="689" text-anchor="end" font-size="12" fill="#54657a">Scale: 0–10×</text>
 <text x="28" y="726" font-size="13">Ecker 2015</text>
-<rect x="212" y="712" width="450.7" height="11" rx="3" fill="#1760d8"/>
-<text x="674.7" y="722" font-size="11">8.50×</text>
-<rect x="212" y="727" width="422.0" height="11" rx="3" fill="#7096bf"/>
-<text x="646.0" y="737" font-size="11">7.96×</text>
+<rect x="212" y="712" width="484.4" height="11" rx="3" fill="#1760d8"/>
+<text x="708.4" y="722" font-size="11">9.14×</text>
+<rect x="212" y="727" width="409.5" height="11" rx="3" fill="#7096bf"/>
+<text x="633.5" y="737" font-size="11">7.73×</text>
 <text x="28" y="767" font-size="13">P45B</text>
 <rect x="212" y="753" width="270.2" height="11" rx="3" fill="#1760d8"/>
 <text x="494.2" y="763" font-size="11">5.10×</text>

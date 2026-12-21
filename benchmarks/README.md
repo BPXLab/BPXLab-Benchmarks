@@ -38,3 +38,31 @@ The catalog JSON is authoritative; the CSV and SVG are deterministic views. Run 
 This is a downsampled application comparison, **not** one of the 30 single-cell catalog comparisons. Sample-based RMSE from the file is not equivalent to full-resolution time-weighted metrics. The concentration threshold is a study condition, not a safety limit. See the [recorded demonstration](https://bpxlab.io/showcase/#mission).
 
 No parameter files, full trajectory archives or executable battery models are included. See [data terms](../DATA_TERMS.md).
+
+## Recorded alternative-model pack comparisons
+
+`pack-model-comparisons.csv` contains 55 model results across 11 recorded coupled-pack scenarios, comparing Composite SPMe, a two-RC equivalent circuit model, Full DFN and BPX Compiler before and after verification where needed. These scenario-level metrics are separate from the 30 single-cell timing comparisons. A blank concentration for the ECM means the quantity is not resolved: it is not a zero or a successful assessment. Study decisions use the recorded numerical operating limits, not validated physical safety limits. The times are for the specific implementations and scenarios shown, not a ranking of all implementations of each model family.
+
+Explore these comparisons at [BPXLab Evidence](https://bpxlab.io/benchmarks/#alternative-models).
+
+## Source-matched single-cell comparison with SPMe and native DFN
+
+`single-cell-model-comparisons.json` contains the complete 15-input, two-profile comparison matrix. Each row includes five implementation outcomes: `BPX` (BPX Compiler), `DFN` (native PyBaMM DFN), `DFN_AOT` (native DFN with optional IDAKLU ahead-of-time compilation), `SPMe` (native single-particle model with electrolyte), and `full` (equally compiled full-resolution DFN). All use the same parameter lineage, initial charge, temperature and current histories. Native solver tolerances are relative 2e-7 and absolute 2e-9; SPMe uses its own default discretization and retains source-declared options. The two Hebenbrock WLTP tests use the matched prefixes shown in the catalog.
+
+| Field | Meaning |
+| --- | --- |
+| id, profile, duration, requestedDuration | Catalog identifier, workload and actual tested / nominal seconds |
+| version | PyBaMM version |
+| status, reason | Measured or unavailable, with the reason for unavailable rows |
+| states | Coordinates reported by each implementation; bookkeeping coordinates can differ |
+| buildS | Native model processing/discretization wall time; precompiled models are already built |
+| firstS | First run elapsed time, including native solver setup and AOT where enabled |
+| repeatS, hotS | Two repeated elapsed runs and their median |
+| endS, sharedS, matched | Actual end, shared comparison duration, and whether the requested test interval was completed against native DFN |
+| voltageRmseMv, voltagePeakMv | Voltage RMS and peak errors on a shared one-second observation grid |
+| electrolytePeak, minElectrolyte | Peak difference in minimum electrolyte concentration vs. native DFN, and observed minimum, mol/m³ |
+| repeatVoltagePeakMv | Maximum observed voltage difference between repeats |
+
+Native elapsed times include voltage and minimum-electrolyte extraction; the compiled elapsed times include initialization and complete output trace. Offline binary generation and archive staging are outside runtime. The four base implementations of each profile were pinned to one physical CPU core. AOT controls used the corresponding base worker’s socket except for two Prada controls on the other physical socket of the same CPU model. Shared-host activity was not excluded. A first-run comparison excludes native build time; build-plus-first includes it. Timing ratios must be computed only where both compared implementations have matched complete support. A shorter simulation or an unavailable implementation is not a timing win. The voltage comparison is numerical fidelity to native DFN, not physical-cell accuracy. These timings are distinct from the original paired catalog and the recorded coupled-pack comparisons.
+
+Explore the [single-cell comparison](https://bpxlab.io/benchmarks/#competitive).

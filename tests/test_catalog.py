@@ -46,3 +46,43 @@ class CatalogTests(unittest.TestCase):
         self.assertTrue(all(a<b for a,b in zip(t,t[1:])))
         for key in ("compiler_initial_min_electrolyte_mol_m3","full_dfn_min_electrolyte_mol_m3"):
             self.assertEqual(next(float(r["time_s"]) for r in rows if float(r[key])<500),7)
+
+    def test_pack_comparisons(self):
+        with (catalog.DATA/"pack-model-comparisons.csv").open(newline="") as f:
+            rows=list(csv.DictReader(f))
+        self.assertEqual(len(rows),55)
+        names={"BPX Compiler (with verification where needed)","BPX Compiler (initial simulation)","Composite SPMe","Full DFN","2RC ECM"}
+        cases={r["case"] for r in rows}
+        self.assertEqual(len(cases),11)
+        for case in cases:
+            group=[r for r in rows if r["case"]==case]
+            self.assertEqual({r["model"] for r in group},names)
+            self.assertEqual(len(group),5)
+            self.assertTrue(all(float(r["execution_time_s"])>0 for r in group))
+            for r in group:
+                if r["model"]=="2RC ECM":
+                    self.assertEqual(r["minimum_electrolyte_mol_m3"],"")
+                    self.assertEqual(r["study_decision"],"Voltage only · not assessed")
+                else:
+                    self.assertGreater(float(r["minimum_electrolyte_mol_m3"]),0)
+
+
+    def test_single_cell_comparisons(self):
+        q=json.loads((catalog.DATA/"single-cell-model-comparisons.json").read_text())
+        rows=q["rows"]
+        self.assertEqual(len(rows),30)
+        self.assertEqual({(r["id"],r["profile"]) for r in rows},{(m["id"],p["id"]) for m in catalog.load() for p in m["profiles"]})
+        for r in rows:
+            self.assertEqual(set(r["results"]),{"BPX","DFN","DFN_AOT","SPMe","full"})
+            for v in r["results"].values():
+                if v["status"]=="measured":
+                    self.assertAlmostEqual(v["hotS"],sum(v["repeatS"])/2,places=7)
+                    self.assertGreater(v["firstS"],0)
+                    if v["matched"]:
+                        self.assertEqual(v["endS"],r["duration"])
+                        self.assertEqual(v["sharedS"],r["duration"])
+                        self.assertGreaterEqual(v["voltageRmseMv"],0)
+                else:
+                    self.assertEqual(v["status"],"unavailable")
+                    self.assertTrue(v["reason"])
+                    self.assertNotIn("hotS",v)
