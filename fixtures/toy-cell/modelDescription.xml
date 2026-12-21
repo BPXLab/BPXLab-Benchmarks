@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fmiModelDescription fmiVersion="2.0" modelName="ToyCell" guid="{b1ae33a4-9a15-432c-85d0-20f4a30693fc}" description="Synthetic integration fixture; not a predictive battery model" generationTool="Standalone example" variableNamingConvention="flat" numberOfEventIndicators="0">
+  <CoSimulation modelIdentifier="ToyCell" canHandleVariableCommunicationStepSize="true" canGetAndSetFMUstate="true" providesDirectionalDerivative="true"/>
+  <UnitDefinitions>
+    <Unit name="A"><BaseUnit A="1"/></Unit>
+    <Unit name="V"><BaseUnit kg="1" m="2" s="-3" A="-1"/></Unit>
+  </UnitDefinitions>
+  <DefaultExperiment startTime="0" stopTime="10" stepSize="0.1"/>
+  <ModelVariables>
+    <ScalarVariable name="current" valueReference="0" causality="input" variability="continuous"><Real unit="A" start="0"/></ScalarVariable>
+    <ScalarVariable name="voltage" valueReference="1" causality="output" variability="continuous" initial="calculated"><Real unit="V"/></ScalarVariable>
+  </ModelVariables>
+  <ModelStructure>
+    <Outputs><Unknown index="2" dependencies="1"/></Outputs>
+    <InitialUnknowns><Unknown index="2" dependencies="1"/></InitialUnknowns>
+  </ModelStructure>
+</fmiModelDescription>

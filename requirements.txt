@@ -1,0 +1,3 @@
+bpx==1.1.1
+fmpy==0.3.32
+jsonschema==4.26.0

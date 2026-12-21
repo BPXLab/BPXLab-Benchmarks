@@ -1,0 +1,77 @@
+{
+  "mohtat": {
+    "name": "Mohtat et al. · Battery Genome",
+    "url": "https://www.battery-genome.org/registry/dataset/zmge-t0r1-8zeh-y68q",
+    "input": "BPX parameter set"
+  },
+  "ecker": {
+    "name": "Ecker et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "p45b": {
+    "name": "About:Energy · Molicel P45B",
+    "url": "https://docs.aboutenergy.io/open-parameters/",
+    "input": "Composite electrochemical parameter set"
+  },
+  "chen": {
+    "name": "Chen et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "hebenbrock": {
+    "name": "Hebenbrock et al. · PyBaMM contribution",
+    "url": "https://github.com/pybamm-team/PyBaMM/issues/5409",
+    "input": "Electrochemical parameter set"
+  },
+  "hebenbrock-bpx": {
+    "name": "Hebenbrock et al. · source parameter lineage",
+    "url": "https://github.com/pybamm-team/PyBaMM/issues/5409",
+    "input": "BPX representation"
+  },
+  "marquis": {
+    "name": "Marquis et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "okane": {
+    "name": "O’Kane et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "oregan": {
+    "name": "O’Regan et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "prada": {
+    "name": "Prada et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "ramadass": {
+    "name": "Ramadass et al. · PyBaMM parameter sets",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "Electrochemical parameter set"
+  },
+  "about-nmc": {
+    "name": "About:Energy · Battery Genome",
+    "url": "https://www.battery-genome.org/registry/dataset/rnc6-edv8-m43x-ebnq",
+    "input": "BPX parameter set"
+  },
+  "ai": {
+    "name": "Ai et al. · PyBaMM parameter lineage",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "BPX representation"
+  },
+  "kim": {
+    "name": "Kim et al. · PyBaMM parameter lineage",
+    "url": "https://docs.pybamm.org/en/pybamm-v26.12.1.0/source/api/parameters/parameter_sets.html",
+    "input": "BPX representation"
+  },
+  "schmitt": {
+    "name": "Schmitt et al. · Battery Genome",
+    "url": "https://www.battery-genome.org/registry/dataset/7jnc-cjtw-5h3a-5t52",
+    "input": "BPX parameter set"
+  }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+build/
+output/
+*.fmu
+*.so
+*.dll
+*.dylib
+*.zip
+.pytest_cache/

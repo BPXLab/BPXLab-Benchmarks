@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this comparison snapshot, cite BPXLab Benchmarks and the original parameter source."
+title: "BPXLab Benchmarks"
+type: dataset
+authors:
+  - name: BPXLab
+version: 0.1.0
+url: "https://bpxlab.io/benchmarks/"
+repository-code: "https://github.com/BPXLab/BPXLab-Benchmarks"
